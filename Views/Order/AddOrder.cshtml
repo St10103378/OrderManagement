@@ -1,0 +1,309 @@
+﻿@model List<OrderManagementSystem.Models.Products>
+
+@{
+    ViewData["Title"] = "Add Order";
+}
+
+<div class="container mt-4">
+
+    <div class="row justify-content-center">
+
+        <div class="col-md-7">
+
+            <div class="card">
+
+                <div class="card-header">
+
+                    <h4 class="mb-0">
+                        Add Order
+                    </h4>
+
+                </div>
+
+                <div class="card-body">
+
+
+                    @if (!ViewData.ModelState.IsValid)
+                    {
+                        <div class="alert alert-danger">
+
+                            <div asp-validation-summary="All">
+                            </div>
+
+                        </div>
+                    }
+
+
+                    <form asp-controller="Order"
+                          asp-action="AddOrder"
+                          method="post">
+
+                        @Html.AntiForgeryToken()
+
+
+                        <!-- Customer -->
+
+                        <div class="mb-3">
+
+                            <label class="form-label">
+
+                                Customer ID
+
+                            </label>
+
+                            <input type="text"
+                                   name="customerId"
+                                   class="form-control"
+                                   placeholder="Enter customer ID"
+                                   required />
+
+                        </div>
+
+
+                        <!-- Product -->
+
+                        <div class="mb-3">
+
+                            <label class="form-label">
+
+                                Product
+
+                            </label>
+
+                            <select name="productId"
+                                    id="productId"
+                                    class="form-select"
+                                    required>
+
+                                <option value="">
+
+                                    -- Select Product --
+
+                                </option>
+
+
+                                @if (Model != null)
+                                {
+                                    foreach (var product in Model)
+                                    {
+                                        <option value="@product.ProductId"
+                                                data-price="@product.Price"
+                                                data-stock="@product.Quantity">
+
+                                            @product.ProductName
+                                            -
+                                            R @product.Price
+                                            -
+                                            Stock: @product.Quantity
+
+                                        </option>
+                                    }
+                                }
+
+                            </select>
+
+                        </div>
+
+
+                        <!-- Product Price -->
+
+                        <div class="mb-3">
+
+                            <label class="form-label">
+
+                                Price
+
+                            </label>
+
+                            <input type="text"
+                                   id="price"
+                                   class="form-control"
+                                   readonly />
+
+                        </div>
+
+
+                        <!-- Quantity -->
+
+                        <div class="mb-3">
+
+                            <label class="form-label">
+
+                                Quantity
+
+                            </label>
+
+                            <input type="number"
+                                   name="quantity"
+                                   id="quantity"
+                                   class="form-control"
+                                   min="1"
+                                   value="1"
+                                   required />
+
+                            <small id="stockMessage"
+                                   class="text-muted">
+
+                            </small>
+
+                        </div>
+
+
+                        <!-- Total -->
+
+                        <div class="mb-3">
+
+                            <label class="form-label">
+
+                                Total Amount
+
+                            </label>
+
+                            <input type="text"
+                                   id="total"
+                                   class="form-control"
+                                   readonly />
+
+                        </div>
+
+
+                        <!-- Buttons -->
+
+                        <div class="d-flex gap-2">
+
+                            <button type="submit"
+                                    class="btn btn-primary">
+
+                                Place Order
+
+                            </button>
+
+                            <a asp-controller="Order"
+                                   asp-action="Index"
+                                   class="btn btn-secondary">
+
+                                Cancel
+
+                            </a>
+
+                        </div>
+
+                    </form>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+
+<script>
+
+    const productSelect =
+        document.getElementById("productId");
+
+    const quantityInput =
+        document.getElementById("quantity");
+
+    const priceInput =
+        document.getElementById("price");
+
+    const totalInput =
+        document.getElementById("total");
+
+    const stockMessage =
+        document.getElementById("stockMessage");
+
+
+    function calculateTotal()
+    {
+        const selected =
+            productSelect.options[
+                productSelect.selectedIndex
+            ];
+
+
+        if (!selected ||
+            !selected.value)
+        {
+            priceInput.value = "";
+
+            totalInput.value = "";
+
+            stockMessage.innerText = "";
+
+            return;
+        }
+
+
+        const price =
+            parseFloat(
+                selected.dataset.price || "0"
+            );
+
+
+        const stock =
+            parseInt(
+                selected.dataset.stock || "0"
+            );
+
+
+        const quantity =
+            parseInt(
+                quantityInput.value || "0"
+            );
+
+
+        priceInput.value =
+            "R " + price.toFixed(2);
+
+
+        totalInput.value =
+            "R " +
+            (price * quantity).toFixed(2);
+
+
+        stockMessage.innerText =
+            "Available stock: " + stock;
+
+
+        if (quantity > stock)
+        {
+            stockMessage.innerText =
+                "Available stock: " +
+                stock +
+                " - Insufficient stock";
+
+            stockMessage.classList.remove(
+                "text-muted");
+
+            stockMessage.classList.add(
+                "text-danger");
+        }
+        else
+        {
+            stockMessage.classList.remove(
+                "text-danger");
+
+            stockMessage.classList.add(
+                "text-muted");
+        }
+    }
+
+
+    productSelect.addEventListener(
+        "change",
+        calculateTotal
+    );
+
+
+    quantityInput.addEventListener(
+        "input",
+        calculateTotal
+    );
+
+</script>

@@ -1,0 +1,217 @@
+﻿@model OrderManagementSystem.Models.Order
+
+@{
+    ViewData["Title"] = "Update Order";
+}
+
+<div class="container mt-4">
+
+    <div class="d-flex justify-content-between align-items-center mb-4">
+
+        <h2>Update Order</h2>
+
+        <a asp-controller="Order"
+               asp-action="Index"
+               class="btn btn-secondary">
+            Back to Orders
+        </a>
+
+    </div>
+
+    <div class="card">
+
+        <div class="card-body">
+
+            <form asp-controller="Order"
+                  asp-action="UpdateOrder"
+                  method="post">
+
+                @Html.AntiForgeryToken()
+
+                <input type="hidden"
+                       asp-for="OrderId" />
+
+                <div asp-validation-summary="ModelOnly"
+                     class="alert alert-danger">
+                </div>
+
+                <div class="mb-3">
+
+                    <label asp-for="OrderId"
+                           class="form-label">
+                        Order ID
+                    </label>
+
+                    <input asp-for="OrderId"
+                           class="form-control"
+                           readonly />
+
+                </div>
+
+                <div class="mb-3">
+
+                    <label asp-for="CustomerId"
+                           class="form-label">
+                        Customer ID
+                    </label>
+
+                    <input asp-for="CustomerId"
+                           class="form-control" />
+
+                    <span asp-validation-for="CustomerId"
+                          class="text-danger">
+                    </span>
+
+                </div>
+
+                <div class="mb-3">
+
+                    <label asp-for="ProductId"
+                           class="form-label">
+                        Product ID
+                    </label>
+
+                    <input asp-for="ProductId"
+                           class="form-control" />
+
+                    <span asp-validation-for="ProductId"
+                          class="text-danger">
+                    </span>
+
+                </div>
+
+                <div class="mb-3">
+
+                    <label asp-for="ProductName"
+                           class="form-label">
+                        Product
+                    </label>
+
+                    <input asp-for="ProductName"
+                           class="form-control" />
+
+                    <span asp-validation-for="ProductName"
+                          class="text-danger">
+                    </span>
+
+                </div>
+
+                <div class="mb-3">
+
+                    <label asp-for="Quantity"
+                           class="form-label">
+                        Quantity
+                    </label>
+
+                    <input asp-for="Quantity"
+                           type="number"
+                           min="1"
+                           class="form-control" />
+
+                    <span asp-validation-for="Quantity"
+                          class="text-danger">
+                    </span>
+
+                </div>
+
+                <div class="mb-3">
+
+                    <label asp-for="Price"
+                           class="form-label">
+                        Price
+                    </label>
+
+                    <input asp-for="Price"
+                           type="number"
+                           step="0.01"
+                           class="form-control" />
+
+                    <span asp-validation-for="Price"
+                          class="text-danger">
+                    </span>
+
+                </div>
+
+                <div class="mb-3">
+
+                    <label asp-for="TotalAmount"
+                           class="form-label">
+                        Total Amount
+                    </label>
+
+                    <input asp-for="TotalAmount"
+                           type="number"
+                           step="0.01"
+                           class="form-control" />
+
+                    <span asp-validation-for="TotalAmount"
+                          class="text-danger">
+                    </span>
+
+                </div>
+
+                <div class="mb-3">
+
+                    <label asp-for="Status"
+                           class="form-label">
+                        Status
+                    </label>
+
+                    <select asp-for="Status"
+                            class="form-select">
+
+                        <option value="Pending">
+                            Pending
+                        </option>
+
+                        <option value="Processed">
+                            Processed
+                        </option>
+
+                    </select>
+
+                    <span asp-validation-for="Status"
+                          class="text-danger">
+                    </span>
+
+                </div>
+
+                <div class="mb-3">
+
+                    <label asp-for="DateCreated"
+                           class="form-label">
+                        Date Created
+                    </label>
+
+                    <input asp-for="DateCreated"
+                           class="form-control"
+                           readonly />
+
+                </div>
+
+                <div class="mt-4">
+
+                    <button type="submit"
+                            class="btn btn-primary">
+                        Save Changes
+                    </button>
+
+                    <a asp-controller="Order"
+                           asp-action="Index"
+                           class="btn btn-secondary">
+                        Cancel
+                    </a>
+
+                </div>
+
+            </form>
+
+        </div>
+
+    </div>
+
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

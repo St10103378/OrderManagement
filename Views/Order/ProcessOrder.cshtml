@@ -1,0 +1,189 @@
+﻿@{
+    ViewData["Title"] = "Process Order";
+}
+
+<div class="container mt-4">
+
+    <div class="row justify-content-center">
+
+        <div class="col-md-7">
+
+            <div class="card">
+
+                <div class="card-header">
+
+                    <h4 class="mb-0">
+
+                        Process Order
+
+                    </h4>
+
+                </div>
+
+
+                <div class="card-body">
+
+
+                    @if (ViewBag.Message != null)
+                    {
+                        <div class="alert alert-info">
+
+                            @ViewBag.Message
+
+                        </div>
+
+                        <a asp-controller="Order"
+                               asp-action="Index"
+                               class="btn btn-secondary">
+
+                            Back to Orders
+
+                        </a>
+                    }
+                    else
+                    {
+
+                        <div class="alert alert-warning">
+
+                            <strong>
+                                Order waiting for processing
+                            </strong>
+
+                        </div>
+
+
+                        <div class="mb-3">
+
+                            <label class="form-label">
+
+                                Order ID
+
+                            </label>
+
+                            <input type="text"
+                                   class="form-control"
+                                   value="@ViewBag.OrderId"
+                                   readonly />
+
+                        </div>
+
+
+                        <div class="mb-3">
+
+                            <label class="form-label">
+
+                                Customer ID
+
+                            </label>
+
+                            <input type="text"
+                                   class="form-control"
+                                   value="@ViewBag.CustomerId"
+                                   readonly />
+
+                        </div>
+
+
+                        <div class="mb-3">
+
+                            <label class="form-label">
+
+                                Product ID
+
+                            </label>
+
+                            <input type="text"
+                                   class="form-control"
+                                   value="@ViewBag.ProductId"
+                                   readonly />
+
+                        </div>
+
+
+                        <div class="mb-3">
+
+                            <label class="form-label">
+
+                                Quantity
+
+                            </label>
+
+                            <input type="text"
+                                   class="form-control"
+                                   value="@ViewBag.Quantity"
+                                   readonly />
+
+                        </div>
+
+
+                        <div class="mb-3">
+
+                            <label class="form-label">
+
+                                Total Amount
+
+                            </label>
+
+                            <input type="text"
+                                   class="form-control"
+                                   value="R @Convert.ToDecimal(ViewBag.TotalAmount).ToString("N2")"
+                                   readonly />
+
+                        </div>
+
+
+                        <form asp-controller="Order"
+                              asp-action="CompleteOrder"
+                              method="post">
+
+                            @Html.AntiForgeryToken()
+
+
+                            <input type="hidden"
+                                   name="orderId"
+                                   value="@ViewBag.OrderId" />
+
+
+                            <input type="hidden"
+                                   name="messageId"
+                                   value="@ViewBag.MessageId" />
+
+
+                            <input type="hidden"
+                                   name="popReceipt"
+                                   value="@ViewBag.PopReceipt" />
+
+
+                            <div class="d-flex gap-2">
+
+                                <button type="submit"
+                                        class="btn btn-success">
+
+                                    Complete Order
+
+                                </button>
+
+
+                                <a asp-controller="Order"
+                                       asp-action="Index"
+                                       class="btn btn-secondary">
+
+                                    Cancel
+
+                                </a>
+
+                            </div>
+
+                        </form>
+
+                    }
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>

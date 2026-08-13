@@ -1,0 +1,50 @@
+﻿@model OrderManagementSystem.Models.Customer
+
+<h2>Add Customer</h2>
+
+<form asp-controller="Customer"
+      asp-action="AddCustomer"
+      method="post">
+
+    <div class="mb-3">
+        <label asp-for="Name" class="form-label"></label>
+
+        <input asp-for="Name"
+               class="form-control" />
+
+        <span asp-validation-for="Name"
+              class="text-danger"></span>
+    </div>
+
+    <div class="mb-3">
+        <label asp-for="Email" class="form-label"></label>
+
+        <input asp-for="Email"
+               type="email"
+               class="form-control" />
+
+        <span asp-validation-for="Email"
+              class="text-danger"></span>
+    </div>
+
+    <div class="mb-3">
+        <label asp-for="Phone" class="form-label"></label>
+
+        <input asp-for="Phone"
+               class="form-control" />
+
+        <span asp-validation-for="Phone"
+              class="text-danger"></span>
+    </div>
+
+    <button type="submit" class="btn btn-primary">
+        Add Customer
+    </button>
+
+    <a asp-controller="Customer"
+           asp-action="Index"
+           class="btn btn-secondary">
+        Cancel
+    </a>
+
+</form>
